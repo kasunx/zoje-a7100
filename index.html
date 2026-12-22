@@ -1474,7 +1474,7 @@ f.append(b);i=a+m[2].length;WR.lastIndex=i}if(f){f.append(s.slice(i));n.replaceW
 let actx=null,wt=0;const bufs={},wb=$('#wb');
 const soundBytes=async f=>window.SAY64?Uint8Array.from(atob(SAY64[f]),c=>c.charCodeAt(0)).buffer:(await fetch('say/'+f+'.mp3').then(r=>{if(!r.ok)throw 0;return r})).arrayBuffer();
 const speak=async k=>{const[f,si,mean]=WORDS[k];$('b',wb).textContent=k;$('span',wb).textContent=si;$('p',wb).textContent=mean;wb.dataset.w=k;wb.hidden=false;clearTimeout(wt);wt=setTimeout(()=>wb.hidden=true,6000);
-try{actx=actx||new(window.AudioContext||window.webkitAudioContext)();actx.resume();const b=bufs[f]=bufs[f]||await actx.decodeAudioData(await soundBytes(f));const s=actx.createBufferSource();s.buffer=b;s.connect(actx.destination);s.start();window.__played=k}
+try{try{navigator.audioSession.type='playback'}catch(e){}actx=actx||new(window.AudioContext||window.webkitAudioContext)();actx.resume();const b=bufs[f]=bufs[f]||await actx.decodeAudioData(await soundBytes(f));const s=actx.createBufferSource();s.buffer=b;s.connect(actx.destination);s.start();window.__played=k}
 catch(e){try{const u=new SpeechSynthesisUtterance(k);u.lang='en-GB';speechSynthesis.speak(u)}catch(e){}}};
 document.addEventListener('click',e=>{const w=e.target.closest('.w');if(w){e.preventDefault();speak(w.dataset.w)}else if(e.target.closest('#wb button'))speak(wb.dataset.w);else if(!e.target.closest('#wb'))wb.hidden=true});
 document.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.matches&&e.target.matches('.w')){e.preventDefault();speak(e.target.dataset.w)}});

@@ -1,0 +1,38 @@
+{
+ "name": "ZOJE A7100 පොත",
+ "short_name": "ZOJE පොත",
+ "description": "ZOJE A7100 මහන machine එක මුල ඉඳන් ඉගෙන ගන්න සිංහල පොත",
+ "lang": "si",
+ "id": "./",
+ "start_url": "./",
+ "scope": "./",
+ "display": "standalone",
+ "background_color": "#157a40",
+ "theme_color": "#157a40",
+ "icons": [
+  {
+   "src": "icons/icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "icons/icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "icons/icon-mask-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ],
+ "shortcuts": [
+  {
+   "name": "ප්‍රශ්නයක් අහන්න",
+   "url": "./#ask"
+  }
+ ]
+}
